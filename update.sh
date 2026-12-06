@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# RIGD client update 1.5.0 -> 1.5.1 (v1.5.1-dev.1).
+# RIGD client update 1.5.1 -> 1.5.2 (v1.5.2-dev.1).
 set -Eeuo pipefail
 
-VERSION="1.5.1"
-FROM_VERSION="1.5.0"
-TAG="v1.5.1-dev.1"
+VERSION="1.5.2"
+FROM_VERSION="1.5.1"
+TAG="v1.5.2-dev.1"
 REPO="IIIMaxIII/RigD_os"
-ASSET="rigd-client-1.5.0-to-1.5.1-patch.zip"
+ASSET="rigd-client-1.5.1-to-1.5.2-patch.zip"
 URL="https://github.com/${REPO}/releases/download/${TAG}/${ASSET}"
-EXPECTED_SHA256="58fd185261461f8bb3d6f994227211dd1f3eefd69e54794b9dfe9bb4b5bc409a"
+EXPECTED_SHA256="b16cd2744a9b5b97935ac1924bc2b492eb4987ca805a50d90a9841929a86045c"
 CHECK_ONLY=0
 FORCE=0
 TMP_DIR=""
@@ -71,7 +71,7 @@ actual="$(sha256sum "$ZIP" | awk '{print $1}')"
 printf '[rigd-update] SHA-256 OK\n'
 
 unzip -q "$ZIP" -d "$TMP_DIR" || die "could not unpack the patch"
-PATCH_DIR="$TMP_DIR/rigd-client-1.5.0-to-1.5.1-patch"
+PATCH_DIR="$TMP_DIR/rigd-client-1.5.1-to-1.5.2-patch"
 [[ -f "$PATCH_DIR/apply.sh" ]] || die "invalid patch archive"
 
 if ((CHECK_ONLY)); then
