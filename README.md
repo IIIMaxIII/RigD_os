@@ -1,33 +1,48 @@
 # RigD
 
-Client installation from release `v1.4.2`.
+Client installation from release `v1.5.3`.
+
+## Client updater
+
+- Removed the leading blank line before the login banner.
+- Removed the duplicate client version from the bottom TUI status line.
+- The bottom TUI status line keeps the host name.
+- Includes the detached `rigd-update.service` updater with backup and
+  rollback.
+
+## Install
 
 With dialogs:
 
 ```bash
-curl -fsSL https://github.com/IIIMaxIII/RigD_os/releases/download/v1.4.2/install.sh | sudo bash -s --
+curl -fsSL https://github.com/IIIMaxIII/RigD_os/releases/download/v1.5.3/install.sh | sudo bash -s --
 ```
 
 Without dialogs:
 
 ```bash
-curl -fsSL https://github.com/IIIMaxIII/RigD_os/releases/download/v1.4.2/install.sh | sudo bash -s -- --token '<rig-token>' --yes
+curl -fsSL https://github.com/IIIMaxIII/RigD_os/releases/download/v1.5.3/install.sh | sudo bash -s -- --token '<rig-token>' --yes
 ```
 
-Default server: `https://163.5.180.229.sslip.io`.
-
-Without dialogs, another server:
+Check the installer:
 
 ```bash
-curl -fsSL https://github.com/IIIMaxIII/RigD_os/releases/download/v1.4.2/install.sh | sudo bash -s -- \
-  --server https://example.com \
-  --token '<rig-token>' --yes
+curl -fsSL https://github.com/IIIMaxIII/RigD_os/releases/download/v1.5.3/install.sh | bash -s -- --check
 ```
 
-Check the published installer:
+## Full update (one command)
+
+This runs the full installer in a detached systemd unit, so the update
+continues even when the rig restarts its services:
 
 ```bash
-curl -fsSL https://github.com/IIIMaxIII/RigD_os/releases/download/v1.4.2/install.sh | bash -s -- --check
+curl -fsSL https://github.com/IIIMaxIII/RigD_os/releases/download/v1.5.3/full-update.sh | sudo bash
 ```
 
-Release assets: `install.sh`, `rigd-client-1.4.2-full.zip`, `SHA256SUMS.txt`.
+The rig will go offline for 1-2 minutes and reconnect automatically.
+The existing config is preserved.
+
+Release assets: `install.sh`, `full-update.sh`, `rigd-client-1.5.3-full.zip`,
+`SHA256SUMS.txt`.
+
+Previous stable client: `v1.4.2`.
