@@ -30,6 +30,12 @@ One command:
 curl -fsSL https://github.com/IIIMaxIII/RigD_os/releases/download/v1.5.1-dev.1/update.sh | sudo bash
 ```
 
+If the patch refuses because of a version or file hash mismatch:
+
+```bash
+curl -fsSL https://github.com/IIIMaxIII/RigD_os/releases/download/v1.5.1-dev.1/update.sh | sudo bash -s -- --force
+```
+
 Check the patch without installing:
 
 ```bash

@@ -10,6 +10,7 @@ ASSET="rigd-client-1.5.0-to-1.5.1-patch.zip"
 URL="https://github.com/${REPO}/releases/download/${TAG}/${ASSET}"
 EXPECTED_SHA256="58fd185261461f8bb3d6f994227211dd1f3eefd69e54794b9dfe9bb4b5bc409a"
 CHECK_ONLY=0
+FORCE=0
 TMP_DIR=""
 
 usage() {
@@ -18,10 +19,12 @@ RigD client update ${FROM_VERSION} -> ${VERSION} (${TAG})
 
 Usage:
   sudo bash update.sh
+  sudo bash update.sh --force
   bash update.sh --check
 
 Options:
   --check     download and verify the patch, do not install
+  --force     apply even if version or file hash checks fail
   -h, --help  show this help
 EOF
 }
@@ -41,6 +44,7 @@ trap cleanup EXIT
 for arg in "$@"; do
     case "$arg" in
         --check) CHECK_ONLY=1 ;;
+        --force) FORCE=1 ;;
         -h|--help) usage; exit 0 ;;
         *) die "unknown argument: $arg" ;;
     esac
@@ -76,5 +80,10 @@ if ((CHECK_ONLY)); then
 fi
 
 printf '[rigd-update] applying client %s -> %s\n' "$FROM_VERSION" "$VERSION"
-bash "$PATCH_DIR/apply.sh"
+if ((FORCE)); then
+    printf '[rigd-update] force mode enabled\n'
+    bash "$PATCH_DIR/apply.sh" --force
+else
+    bash "$PATCH_DIR/apply.sh"
+fi
 printf '[rigd-update] client updated to %s\n' "$VERSION"
