@@ -1,35 +1,45 @@
 # RigD - dev
 
-Dev pre-release: client **1.5.0** (`v1.5.0-dev.1`).
-
-> This is a pre-release.
+Dev pre-release: client **1.5.1** (`v1.5.1-dev.1`).
 
 ## Install
 
 With dialogs:
 
 ```bash
-curl -fsSL https://github.com/IIIMaxIII/RigD_os/releases/download/v1.5.0-dev.1/install.sh | sudo bash -s --
+curl -fsSL https://github.com/IIIMaxIII/RigD_os/releases/download/v1.5.1-dev.1/install.sh | sudo bash -s --
 ```
 
 Without dialogs:
 
 ```bash
-curl -fsSL https://github.com/IIIMaxIII/RigD_os/releases/download/v1.5.0-dev.1/install.sh | sudo bash -s -- --token '<rig-token>' --yes
+curl -fsSL https://github.com/IIIMaxIII/RigD_os/releases/download/v1.5.1-dev.1/install.sh | sudo bash -s -- --token '<rig-token>' --yes
 ```
 
-Check the published installer:
+Check the installer:
 
 ```bash
-curl -fsSL https://github.com/IIIMaxIII/RigD_os/releases/download/v1.5.0-dev.1/install.sh | bash -s -- --check
+curl -fsSL https://github.com/IIIMaxIII/RigD_os/releases/download/v1.5.1-dev.1/install.sh | bash -s -- --check
 ```
 
-Expected output:
+## Update from 1.5.0
 
-```text
-client 1.5.0
+One command:
+
+```bash
+curl -fsSL https://github.com/IIIMaxIII/RigD_os/releases/download/v1.5.1-dev.1/update.sh | sudo bash
 ```
 
-Release assets: `install.sh`, `rigd-client-1.5.0-full.zip`, `SHA256SUMS.txt`.
+Check the patch without installing:
+
+```bash
+curl -fsSL https://github.com/IIIMaxIII/RigD_os/releases/download/v1.5.1-dev.1/update.sh | bash -s -- --check
+```
+
+The updater downloads `rigd-client-1.5.0-to-1.5.1-patch.zip`, verifies its SHA-256 and
+runs the client patch. The existing config is preserved.
+
+Release assets: `install.sh`, `update.sh`, `rigd-client-1.5.1-full.zip`, `rigd-client-1.5.0-to-1.5.1-patch.zip`,
+`SHA256SUMS.txt`.
 
 The stable client remains `v1.4.2`.
