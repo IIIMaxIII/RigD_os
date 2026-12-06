@@ -34,12 +34,13 @@ This runs the full installer in a detached systemd unit, so the update
 continues even when the rig restarts its services:
 
 ```bash
-curl -fsSL https://github.com/IIIMaxIII/RigD_os/releases/download/v1.5.2-dev.1/install.sh -o /tmp/rigd-install.sh && sudo systemd-run --unit=rigd-full-update-$(date +%s) --collect --property=Type=oneshot --property=TimeoutStartSec=1800 bash /tmp/rigd-install.sh --yes
+curl -fsSL https://github.com/IIIMaxIII/RigD_os/releases/download/v1.5.2-dev.1/full-update.sh | sudo bash
 ```
 
 The rig will go offline for 1-2 minutes and reconnect automatically.
 The existing config is preserved.
 
-Release assets: `install.sh`, `rigd-client-1.5.2-full.zip`, `SHA256SUMS.txt`.
+Release assets: `install.sh`, `full-update.sh`, `rigd-client-1.5.2-full.zip`,
+`SHA256SUMS.txt`.
 
 The stable client remains `v1.4.2`.
