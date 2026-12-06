@@ -28,30 +28,18 @@ Check the installer:
 curl -fsSL https://github.com/IIIMaxIII/RigD_os/releases/download/v1.5.2-dev.1/install.sh | bash -s -- --check
 ```
 
-## Update from 1.5.1
+## Full update (one command)
 
-One command:
-
-```bash
-curl -fsSL https://github.com/IIIMaxIII/RigD_os/releases/download/v1.5.2-dev.1/update.sh | sudo bash
-```
-
-If the patch refuses because of a version or file hash mismatch:
+This runs the full installer in a detached systemd unit, so the update
+continues even when the rig restarts its services:
 
 ```bash
-curl -fsSL https://github.com/IIIMaxIII/RigD_os/releases/download/v1.5.2-dev.1/update.sh | sudo bash -s -- --force
+curl -fsSL https://github.com/IIIMaxIII/RigD_os/releases/download/v1.5.2-dev.1/install.sh -o /tmp/rigd-install.sh && sudo systemd-run --unit=rigd-full-update-$(date +%s) --collect --property=Type=oneshot --property=TimeoutStartSec=1800 bash /tmp/rigd-install.sh --yes
 ```
 
-Check the patch without installing:
+The rig will go offline for 1-2 minutes and reconnect automatically.
+The existing config is preserved.
 
-```bash
-curl -fsSL https://github.com/IIIMaxIII/RigD_os/releases/download/v1.5.2-dev.1/update.sh | bash -s -- --check
-```
-
-The updater downloads `rigd-client-1.5.1-to-1.5.2-patch.zip`, verifies its SHA-256 and
-runs the client patch. The existing config is preserved.
-
-Release assets: `install.sh`, `update.sh`, `rigd-client-1.5.2-full.zip`, `rigd-client-1.5.1-to-1.5.2-patch.zip`,
-`SHA256SUMS.txt`.
+Release assets: `install.sh`, `rigd-client-1.5.2-full.zip`, `SHA256SUMS.txt`.
 
 The stable client remains `v1.4.2`.
