@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# RIGD full client update to 1.5.3 (v1.5.3).
+# RIGD full client update to 1.5.20 (v1.5.20).
 set -Eeuo pipefail
 
-VERSION="1.5.3"
-TAG="v1.5.3"
+VERSION="1.5.20"
+TAG="v1.5.20"
 REPO="IIIMaxIII/RigD_os"
 BASE_URL="${RIGD_UPDATE_BASE_URL:-https://github.com/${REPO}/releases/download/${TAG}}"
-EXPECTED_INSTALL_SHA256="195b7a9bdc2895a976d8b6e858f3da2cc2498b65fb8a7c6cf916487d31ea0814"
+EXPECTED_INSTALL_SHA256="a84fe002be31b173647bd4b25c4d3639ff9379c7d1599b462e09fb4ddaf62693"
 INSTALL_DIR="${RIGD_UPDATE_INSTALL_DIR:-/var/lib/rigd-update}"
 CHECK_ONLY=0
 TMP_DIR=""
