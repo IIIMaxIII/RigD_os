@@ -2,12 +2,12 @@
 # RIGD client installer for GitHub releases.
 set -Eeuo pipefail
 
-CLIENT_VERSION="1.5.26"
-RELEASE_TAG="v1.5.26"
+CLIENT_VERSION="1.5.27"
+RELEASE_TAG="v1.5.27"
 REPO="IIIMaxIII/RigD_os"
-ASSET="rigd-client-1.5.26-full.zip"
+ASSET="rigd-client-1.5.27-full.zip"
 DEFAULT_URL="https://github.com/${REPO}/releases/download/${RELEASE_TAG}/${ASSET}"
-DEFAULT_SHA256="982e8d3a3e3ac643c2202fde586e31a24b325c5fdf0df1fbab1da86e0d833182"
+DEFAULT_SHA256="972c9bc310dbccbdff64a8bbdaa8aef398935491cad64f02582beefa2a07fd30"
 
 PACKAGE_URL="${RIGD_CLIENT_URL:-$DEFAULT_URL}"
 PACKAGE_SHA256="${RIGD_CLIENT_SHA256:-$DEFAULT_SHA256}"
